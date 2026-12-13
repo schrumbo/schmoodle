@@ -1,0 +1,4 @@
+#!/bin/sh
+[ "$(git rev-parse --abbrev-ref HEAD)" = main ] || exit 0
+echo "gate: checking the tree before it lands on main" >&2
+exec "$(git rev-parse --show-toplevel)/.claude/bin/gate"

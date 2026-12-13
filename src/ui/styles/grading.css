@@ -1,0 +1,196 @@
+.schmoodle-grading-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--size-4-1);
+}
+
+.schmoodle-grading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-inline-start: auto;
+}
+
+.schmoodle-grading-split {
+  display: flex;
+  flex-direction: column;
+}
+
+.schmoodle-grading-detail {
+  display: none;
+  min-width: 0;
+}
+
+.schmoodle-grading-split.is-open .schmoodle-grading-list {
+  display: none;
+}
+
+.schmoodle-grading-split.is-open .schmoodle-grading-detail {
+  display: block;
+}
+
+.schmoodle-grading-bar.is-open {
+  display: none;
+}
+
+@container schmoodle (min-width: 40rem) {
+  .schmoodle-grading-bar.is-open {
+    display: flex;
+  }
+
+  .schmoodle-grading-split {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--size-4-4);
+  }
+
+  .schmoodle-grading-split .schmoodle-grading-list,
+  .schmoodle-grading-split.is-open .schmoodle-grading-list {
+    display: block;
+    flex: 0 0 16rem;
+  }
+
+  .schmoodle-grading-split .schmoodle-grading-detail {
+    display: block;
+    flex: 1;
+    padding-inline-start: var(--size-4-4);
+    border-inline-start: var(--border-width) solid var(--background-modifier-border);
+  }
+}
+
+.schmoodle .schmoodle-grading-list .schmoodle-row[aria-current="true"] {
+  background: var(--background-modifier-active-hover);
+}
+
+.schmoodle-grader,
+.schmoodle-grader section,
+.schmoodle-grader-form,
+.schmoodle-grader-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.schmoodle-grader,
+.schmoodle-grader-form {
+  gap: var(--size-4-4);
+}
+
+.schmoodle-grader-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+}
+
+.schmoodle .schmoodle-grader-head h3 {
+  margin: 0;
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-grader-moodle {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-4-6);
+  font-size: var(--font-ui-smaller);
+}
+
+.schmoodle-grader-text {
+  padding: var(--size-4-2) var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.schmoodle-grader-none,
+.schmoodle-grader-note,
+.schmoodle-grader-error {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.schmoodle-grader-note {
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+}
+
+.schmoodle .schmoodle-grader-error {
+  color: var(--text-error);
+}
+
+.schmoodle-grader-grade,
+.schmoodle-grader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.schmoodle .schmoodle-grader-grade input {
+  width: 6rem;
+}
+
+.schmoodle-grader-field textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.schmoodle-grader-team {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: var(--size-4-6);
+}
+
+.schmoodle-grader-actions small {
+  flex: 1 1 12rem;
+}
+
+.schmoodle-grader-conflict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.schmoodle-grader-conflict dl,
+.schmoodle-grader-conflict dd {
+  margin: 0;
+}
+
+.schmoodle-grader-conflict dt {
+  margin-top: var(--size-4-2);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.schmoodle-grader-conflict dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-grader-conflict dd span,
+.schmoodle-grader-conflict dd em {
+  display: block;
+}
+
+.schmoodle .schmoodle-grader-actions .mod-cta {
+  margin-inline-start: auto;
+}
+
+.is-mobile .schmoodle-grader-keys {
+  display: none;
+}
+
+.is-mobile .schmoodle-grader-moodle,
+.is-mobile .schmoodle-grader-team {
+  min-height: var(--touch-size-m, 2.75rem);
+}

@@ -1,0 +1,208 @@
+.schmoodle-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3) var(--size-4-4);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  user-select: text;
+}
+
+.schmoodle-summary p {
+  margin: 0;
+}
+
+.schmoodle-summary > p:empty {
+  display: none;
+}
+
+.schmoodle-summary .schmoodle-toolbar,
+.schmoodle-sheet .schmoodle-toolbar {
+  padding-bottom: 0;
+}
+
+.schmoodle-summary-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.schmoodle a.schmoodle-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-4-6);
+}
+
+.schmoodle-muted {
+  color: var(--text-muted);
+}
+
+.schmoodle-warning,
+.schmoodle small.schmoodle-warning {
+  color: var(--text-warning);
+}
+
+.schmoodle-success {
+  color: var(--text-success);
+}
+
+.schmoodle-problems {
+  margin: 0;
+  padding: 0;
+  color: var(--text-error);
+  list-style: none;
+}
+
+.schmoodle-grade {
+  margin: 0;
+  font-size: var(--font-ui-larger);
+  font-weight: var(--font-semibold);
+  user-select: text;
+}
+
+.schmoodle-quote {
+  padding: 0 var(--size-4-3);
+  border-left: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+}
+
+.schmoodle-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--size-4-1) var(--size-4-4);
+  margin: var(--size-4-6) 0 var(--size-4-3);
+  font-size: var(--font-ui-small);
+}
+
+.schmoodle-facts dt {
+  color: var(--text-muted);
+}
+
+.schmoodle-facts dd {
+  margin: 0;
+}
+
+.schmoodle-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+
+.schmoodle-sheet h3,
+.schmoodle-sheet p {
+  margin: 0;
+}
+
+.schmoodle-sheet p:empty {
+  display: none;
+}
+
+.schmoodle-sheet-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+}
+
+.schmoodle-sheet-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+}
+
+.schmoodle-sheet textarea {
+  width: 100%;
+  min-height: calc(var(--size-4-12) * 3);
+  resize: vertical;
+}
+
+.schmoodle-files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schmoodle-files li {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: var(--size-4-8);
+}
+
+.schmoodle-files li.is-removed .schmoodle-row-text,
+.schmoodle-files-none {
+  color: var(--text-muted);
+}
+
+.schmoodle-statement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+}
+
+.schmoodle-statement label {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: var(--size-4-6);
+}
+
+.schmoodle-statement input {
+  flex-shrink: 0;
+}
+
+.schmoodle-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-3);
+  padding: var(--size-4-3) var(--size-4-4);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-l);
+  background: var(--background-primary-alt);
+}
+
+.schmoodle-next-text {
+  display: flex;
+  flex: 1 1 calc(var(--size-4-12) * 5);
+  flex-direction: column;
+  gap: var(--size-2-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-next-text strong {
+  font-size: var(--font-ui-larger);
+}
+
+.schmoodle summary {
+  min-height: var(--size-4-6);
+  padding: var(--size-4-1) 0;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.schmoodle-done {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.is-mobile .schmoodle :is(summary, .schmoodle-statement label, a.schmoodle-row) {
+  min-height: var(--touch-size-m, 2.75rem);
+}
+
+.schmoodle-exact {
+  display: block;
+}
+
+@container schmoodle (max-width: 30rem) {
+  .schmoodle-exact {
+    display: none;
+  }
+}

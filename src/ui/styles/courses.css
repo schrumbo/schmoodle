@@ -1,0 +1,176 @@
+.schmoodle-quiet {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.schmoodle .schmoodle-filter {
+  width: 100%;
+  margin-bottom: var(--size-4-2);
+}
+
+.schmoodle .schmoodle-fold {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--size-4-2);
+  width: 100%;
+  margin-top: var(--size-4-3);
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.schmoodle .schmoodle-fold:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.schmoodle .schmoodle-fold:active {
+  background: var(--background-modifier-active-hover);
+}
+
+.schmoodle .schmoodle-fold:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.schmoodle-downloads {
+  justify-content: space-between;
+  min-height: var(--input-height);
+}
+
+.schmoodle-keep {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  min-height: var(--input-height);
+  margin-inline-start: auto;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  cursor: var(--cursor);
+}
+
+.schmoodle-keep .checkbox-container:focus-within {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.is-mobile .schmoodle-keep {
+  min-height: var(--touch-size-m, 2.75rem);
+}
+
+.schmoodle-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  font-size: var(--font-ui-small);
+}
+
+.schmoodle-progress > span {
+  flex: 1 1 auto;
+}
+
+.schmoodle-progress progress {
+  flex: 1 1 8rem;
+  accent-color: var(--interactive-accent);
+}
+
+.schmoodle-section h3 {
+  margin: var(--size-4-4) 0 var(--size-4-1);
+  padding: 0 var(--size-4-3);
+  font-size: var(--font-ui-medium);
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-file {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+}
+
+.schmoodle-file > .clickable-icon {
+  flex-shrink: 0;
+}
+
+.schmoodle .schmoodle-file > .schmoodle-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.schmoodle .schmoodle-file .schmoodle-badge.is-accent {
+  color: var(--text-on-accent);
+}
+
+.schmoodle-nested {
+  margin-inline-start: var(--size-4-5);
+  padding-inline-start: var(--size-4-1);
+  border-inline-start: var(--border-width) solid var(--background-modifier-border);
+}
+
+p.schmoodle-nested {
+  margin-block: 0;
+  padding-block: var(--size-4-1);
+  padding-inline-start: var(--size-4-3);
+}
+
+.schmoodle .schmoodle-row.is-locked {
+  color: var(--text-muted);
+}
+
+.schmoodle .schmoodle-row.is-locked:hover,
+.schmoodle .schmoodle-row.is-locked:active {
+  background: none;
+}
+
+.schmoodle-label {
+  padding: var(--size-4-2) var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.schmoodle .schmoodle-error-line {
+  color: var(--text-error);
+}
+
+.schmoodle-spin {
+  animation: schmoodle-spin calc(var(--anim-duration-slow) * 3) linear infinite;
+}
+
+@keyframes schmoodle-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schmoodle-spin {
+    animation: none;
+  }
+}
+
+.is-mobile .schmoodle a:is(.schmoodle-row, .clickable-icon) {
+  min-height: var(--touch-size-m, 2.75rem);
+  align-items: center;
+}
+
+.schmoodle .schmoodle-row[data-quiet]:focus-visible {
+  box-shadow: none;
+}
+
+@container schmoodle (max-width: 24rem) {
+  .schmoodle .schmoodle-file > .schmoodle-row {
+    flex-wrap: wrap;
+    row-gap: var(--size-4-1);
+  }
+
+  .schmoodle .schmoodle-file .schmoodle-row-text {
+    flex-basis: calc(100% - var(--icon-size) - var(--size-4-3));
+  }
+
+  .schmoodle .schmoodle-file .schmoodle-badge {
+    margin-inline-start: calc(var(--icon-size) + var(--size-4-3));
+  }
+}

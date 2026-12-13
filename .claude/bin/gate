@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Quality gate: formatting, types, lint, tests, build, UI lint and an end to end run; as a hook it also asks for due reviews."""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import traceback
+import urllib.request
+from pathlib import Path
+
+MAX_ROUNDS = 2
+MAX_OUTPUT = 40
+REVIEWS = [
+    ("code-reviewer", ("src", "tests", ".claude/bin", ".claude/tools"), 30),
+    ("ui-auditor", ("src/ui",), 15),
+    ("ux-tester", ("src/ui",), 30),
+    ("perf-tester", ("src",), 150),
+]
+UI_RULES = [
+    (re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\(\s*\d"), "literal color, use an Obsidian variable"),
+    (re.compile(r"font-size:\s*\d"), "literal font size, use var(--font-ui-*)"),
+    (re.compile(r"(?:transition|animation)[^;{]*\b\d*\.?\d+m?s\b"), "literal duration, use var(--anim-duration-*)"),
+    (re.compile(r"outline:\s*(?:none|0)\b"), "removed focus outline"),
+    (re.compile(r"!important"), "!important, fix the selector"),
+    (re.compile(r"z-index:\s*\d{3,}"), "arbitrary z-index, use var(--layer-*)"),
+]
+
+
+def git(*args, env=None):
+    return subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=True, env=env).stdout.strip()
+
+
+def snapshot():
+    with tempfile.TemporaryDirectory() as tmp:
+        index = os.path.join(tmp, "index")
+        real = git("rev-parse", "--git-path", "index")
+        if os.path.exists(real):
+            shutil.copy(real, index)
+        env = {**os.environ, "GIT_INDEX_FILE": index}
+        git("add", "-A", env=env)
+        return git("write-tree", env=env)
+
+
+def churn(a, b, paths):
+    if a == b:
+        return 0
+    total = 0
+    for row in git("diff", "--numstat", a, b, "--", *paths).splitlines():
+        added, removed, _ = row.split("\t", 2)
+        if added != "-":
+            total += int(added) + int(removed)
+    return total
+
+
+def run(*args):
+    tool = shutil.which(args[0])
+    if not tool:
+        return [f"{args[0]} is not installed or not on PATH"]
+    done = subprocess.run([tool, *args[1:]], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if done.returncode == 0:
+        return []
+    return [f"== {' '.join(args)}"] + (done.stdout + done.stderr).strip().splitlines()[-25:]
+
+
+def ui_lint(root=Path("src")):
+    findings = []
+    for path in sorted([*root.rglob("*.svelte"), *root.rglob("*.css")]):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for pattern, message in UI_RULES:
+                if pattern.search(line):
+                    findings.append(f"{path.as_posix()}:{number}: {message}")
+    return findings
+
+
+def checks():
+    if not Path("node_modules").is_dir():
+        return ["node_modules is missing: run npm ci"]
+    steps = [
+        ("npx", "--no-install", "prettier", "--check", "."),
+        ("npx", "--no-install", "tsc", "--noEmit"),
+        ("npx", "--no-install", "eslint", ".", "--max-warnings", "0"),
+        ("npx", "--no-install", "vitest", "run"),
+        ("npm", "run", "-s", "build"),
+    ]
+    if any(Path("src").rglob("*.svelte")):
+        steps.insert(2, ("npx", "--no-install", "svelte-check", "--tsconfig", "./tsconfig.json", "--fail-on-warnings"))
+    failed = []
+    for step in steps:
+        failed += run(*step)
+    failed += ui_lint()
+    return failed or end_to_end()
+
+
+def end_to_end():
+    if not shutil.which("docker"):
+        return ["end to end tests need Docker for the local Moodle"]
+    try:
+        urllib.request.urlopen("http://localhost:8790/login/index.php", timeout=10)
+    except OSError:
+        failed = run("sh", "dev/moodle/moodle.sh", "up")
+        if failed:
+            return failed
+    failed = run("npx", "--no-install", "vitest", "run", "--config", "vitest.live.config.mjs")
+    for script in sorted(Path("tests/e2e").glob("*.e2e.mjs")):
+        failed = failed or run("node", script.as_posix())
+    return failed
+
+
+def state_path(session):
+    return Path(git("rev-parse", "--absolute-git-dir")) / "agent-gate" / f"{session}.json"
+
+
+def load(session):
+    path = state_path(session)
+    return json.loads(path.read_text()) if path.exists() else None
+
+
+def save(session, state):
+    path = state_path(session)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state))
+
+
+def cap(lines):
+    if len(lines) <= MAX_OUTPUT:
+        return "\n".join(lines)
+    return "\n".join(lines[:MAX_OUTPUT]) + f"\n... {len(lines) - MAX_OUTPUT} more"
+
+
+def block(reason):
+    print(json.dumps({"decision": "block", "reason": reason}))
+
+
+def due_reviews(state, tree):
+    reviewed = state.setdefault("reviewed", {})
+    rounds = state.setdefault("rounds", {})
+    return [
+        agent
+        for agent, paths, lines in REVIEWS
+        if rounds.get(agent, 0) < MAX_ROUNDS and churn(reviewed.get(agent, state["base"]), tree, paths) >= lines
+    ]
+
+
+def hook(session):
+    tree = snapshot()
+    state = load(session)
+    if state is None:
+        save(session, {"base": tree, "green": tree})
+        return
+    if tree != state.get("green") and tree != state.get("seen"):
+        state["seen"] = tree
+        failed = checks()
+        if failed:
+            save(session, state)
+            block("Gate failed. Fix the cause, or state in one line why a finding does not apply:\n" + cap(failed))
+            return
+        state["green"] = tree
+    if state["green"] != tree or state.get("asked") == tree:
+        save(session, state)
+        return
+    state["asked"] = tree
+    need = due_reviews(state, tree)
+    last = any(state["rounds"].get(agent, 0) for agent in need)
+    for agent in need:
+        state["rounds"][agent] = state["rounds"].get(agent, 0) + 1
+    save(session, state)
+    if need and last:
+        block("Last review round for this session: " + ", ".join(need) + ". Check only that the first round's fixes hold. Fix only data loss; the rest goes to the backlog.")
+    elif need:
+        block("Reviews due for this change: " + ", ".join(need) + ". Run them in parallel now and act on the findings. If one does not apply, say why in one line and stop.")
+
+
+def main():
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    parser = argparse.ArgumentParser(prog="gate")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--hook", action="store_true", help="Stop hook")
+    mode.add_argument("--init", action="store_true", help="SessionStart hook")
+    mode.add_argument("--mark", action="store_true", help="SubagentStop hook")
+    args = parser.parse_args()
+    try:
+        os.chdir(git("rev-parse", "--show-toplevel"))
+    except subprocess.CalledProcessError:
+        return 0
+    if args.init:
+        session = json.load(sys.stdin)["session_id"]
+        if load(session) is None:
+            tree = snapshot()
+            save(session, {"base": tree, "green": tree})
+        return 0
+    if args.mark:
+        data = json.load(sys.stdin)
+        session = data["session_id"]
+        state = load(session) or {"base": snapshot()}
+        state.setdefault("green", state["base"])
+        state.setdefault("reviewed", {})[data.get("agent_type", "")] = snapshot()
+        save(session, state)
+        return 0
+    if args.hook:
+        try:
+            hook(json.load(sys.stdin)["session_id"])
+        except Exception:
+            block("The gate crashed, so nothing was checked. Fix .claude/bin/gate, then stop again:\n" + cap(traceback.format_exc().strip().splitlines()[-8:]))
+        return 0
+    failed = checks()
+    print(cap(failed) if failed else "gate green")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

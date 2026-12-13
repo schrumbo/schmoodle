@@ -1,0 +1,313 @@
+.schmoodle .schmoodle-news-new {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.schmoodle-news-new > span:first-child,
+.schmoodle button[type="submit"] > span {
+  display: inline-flex;
+}
+
+@container schmoodle (max-width: 26rem) {
+  .schmoodle-news-new-label {
+    display: none;
+  }
+}
+
+.schmoodle-news-note {
+  margin: 0 0 var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.schmoodle-news > li + li {
+  border-top: var(--border-width) solid var(--background-modifier-border);
+}
+
+.schmoodle .schmoodle-news .schmoodle-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  row-gap: 0;
+  border-radius: var(--radius-s);
+  text-align: start;
+}
+
+.schmoodle-news .schmoodle-row-icon {
+  grid-area: 1 / 1 / 3;
+}
+
+.schmoodle-news .schmoodle-row-text {
+  display: contents;
+}
+
+.schmoodle-news-title {
+  grid-area: 1 / 2;
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-news .schmoodle-row-text small {
+  grid-area: 2 / 2 / 3 / -1;
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-news .schmoodle-row-meta {
+  grid-area: 1 / 3;
+}
+
+.schmoodle-news-dot {
+  grid-area: 1 / 4;
+}
+
+.schmoodle-news-title {
+  color: var(--text-muted);
+}
+
+.schmoodle-news .is-unread .schmoodle-news-title {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.schmoodle-news-dot {
+  flex-shrink: 0;
+  width: var(--size-4-2);
+  height: var(--size-4-2);
+  border-radius: 50%;
+}
+
+.schmoodle-news .is-unread .schmoodle-news-dot {
+  background: var(--interactive-accent);
+}
+
+.schmoodle-news-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-3) var(--size-4-4)
+    calc(var(--size-4-3) * 2 + var(--icon-size));
+}
+
+.schmoodle-news-body .schmoodle-rich > :first-child,
+.schmoodle-compose-preview .schmoodle-rich > :first-child {
+  margin-top: 0;
+}
+
+.schmoodle-news-body .schmoodle-rich > :last-child,
+.schmoodle-compose-preview .schmoodle-rich > :last-child {
+  margin-bottom: 0;
+}
+
+.schmoodle-news-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-4);
+}
+
+.schmoodle a.schmoodle-news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  min-height: var(--size-4-6);
+}
+
+.schmoodle-news-link > span {
+  display: inline-flex;
+}
+
+@container schmoodle (max-width: 26rem) {
+  .schmoodle-news-body {
+    padding-inline: var(--size-4-3);
+  }
+}
+
+.schmoodle-compose fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.schmoodle-compose-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1);
+  min-width: 0;
+}
+
+.schmoodle-compose-field > :is(label, span):first-child {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.schmoodle-compose-field > input[type="text"],
+.schmoodle-compose-field > select,
+.schmoodle-compose-field textarea {
+  width: 100%;
+}
+
+.schmoodle-compose-field textarea {
+  min-height: calc(var(--size-4-12) * 4);
+  resize: vertical;
+}
+
+.schmoodle-compose-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-4);
+}
+
+.schmoodle-compose-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--size-4-4);
+}
+
+@container schmoodle (min-width: 44rem) {
+  .schmoodle-compose-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.schmoodle-compose-preview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  min-height: var(--size-4-12);
+  padding: var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.schmoodle-compose-under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-1) var(--size-4-3);
+}
+
+.schmoodle .schmoodle-compose-warning {
+  margin: 0;
+  color: var(--text-warning);
+  font-size: var(--font-ui-smaller);
+}
+
+.schmoodle-compose-error {
+  margin: 0;
+  color: var(--text-error);
+}
+
+.schmoodle-compose-error:empty {
+  display: none;
+}
+
+.schmoodle-compose-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-3);
+}
+
+.schmoodle-compose-hint {
+  flex: 1;
+  text-align: end;
+}
+
+.schmoodle .schmoodle-compose-footer button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.schmoodle-compose-pick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+
+.schmoodle-compose-people {
+  max-height: calc(var(--size-4-12) * 5);
+  overflow-y: auto;
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.schmoodle-compose-people label {
+  cursor: pointer;
+}
+
+.schmoodle-job {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  padding: var(--size-4-4);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-job p {
+  margin: 0;
+}
+
+.schmoodle-job-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+
+.schmoodle-job-heading > span {
+  display: inline-flex;
+  color: var(--text-warning);
+}
+
+.schmoodle-job-missing {
+  max-height: calc(var(--size-4-12) * 5);
+  margin: 0;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.schmoodle-compose-sent .schmoodle-toolbar {
+  justify-content: center;
+  padding-top: var(--size-4-3);
+}
+
+.is-mobile .schmoodle a.schmoodle-news-link,
+.is-mobile .schmoodle :is(.schmoodle-empty, .schmoodle-job, .schmoodle-news-note) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-size-m, 2.75rem);
+}
+
+.is-mobile .schmoodle .schmoodle-news-new {
+  justify-content: center;
+  min-width: var(--touch-size-m, 2.75rem);
+}
+
+.is-mobile .schmoodle .schmoodle-compose-people input {
+  min-height: 0;
+}
+
+.is-mobile .schmoodle .schmoodle-compose-people label {
+  min-height: var(--touch-size-m, 2.75rem);
+}
+
+@container schmoodle (max-width: 22rem) {
+  .schmoodle-news-title {
+    grid-area: 1 / 2 / 2 / 4;
+  }
+
+  .schmoodle-news .schmoodle-row-meta {
+    grid-area: 3 / 2;
+    text-align: start;
+  }
+}

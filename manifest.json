@@ -1,0 +1,9 @@
+{
+  "id": "schmoodle",
+  "name": "Schmoodle",
+  "version": "0.1.0",
+  "minAppVersion": "1.11.4",
+  "description": "Work with your Moodle courses, assignments and grading from your vault.",
+  "author": "Schrumbo",
+  "isDesktopOnly": false
+}

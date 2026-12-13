@@ -1,0 +1,300 @@
+.schmoodle {
+  container: schmoodle / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.schmoodle h2 {
+  margin: 0;
+  font-size: var(--font-ui-larger);
+}
+
+.schmoodle h3 {
+  margin: var(--size-4-4) 0 var(--size-4-1);
+  font-size: var(--font-ui-medium);
+  color: var(--text-muted);
+}
+
+.schmoodle small {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.schmoodle button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.schmoodle button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.schmoodle :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.schmoodle button.schmoodle-link {
+  align-self: flex-start;
+  height: auto;
+  min-height: var(--size-4-6);
+  padding: var(--size-4-1) 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-accent);
+}
+
+.schmoodle button.schmoodle-link:hover {
+  color: var(--text-accent-hover);
+  text-decoration: underline;
+}
+
+.schmoodle button.schmoodle-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.schmoodle-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.schmoodle-header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding-bottom: var(--size-4-3);
+}
+
+.schmoodle-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.schmoodle-heading h2,
+.schmoodle-heading small {
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+  padding: var(--size-4-2) var(--size-4-3);
+  border: var(--border-width) solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  color: var(--text-error);
+}
+
+.schmoodle-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schmoodle .schmoodle-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--size-4-3);
+  width: 100%;
+  height: auto;
+  min-height: var(--size-4-8);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: none;
+  box-shadow: none;
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.schmoodle .schmoodle-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.schmoodle .schmoodle-row:active {
+  background: var(--background-modifier-active-hover);
+}
+
+.schmoodle .schmoodle-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.schmoodle .schmoodle-row[aria-selected="true"] {
+  background: var(--background-modifier-active-hover);
+}
+
+.schmoodle-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.schmoodle-row-meta {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  text-align: end;
+}
+
+.schmoodle-row-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.schmoodle-badge {
+  display: inline-block;
+  padding: 0 var(--size-4-2);
+  border-radius: var(--radius-l);
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+}
+
+.schmoodle-badge.is-accent {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.schmoodle-badge.is-done {
+  color: var(--text-success);
+}
+
+.schmoodle-badge.is-late {
+  color: var(--text-warning);
+}
+
+.schmoodle-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-8) var(--size-4-4);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.schmoodle-empty p {
+  margin: 0;
+}
+
+.schmoodle-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  padding: var(--size-4-2) 0;
+}
+
+.schmoodle-skeleton span:not(.schmoodle-sr) {
+  height: var(--size-4-8);
+  border-radius: var(--radius-m);
+  background: var(--background-modifier-hover);
+}
+
+.schmoodle-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding-bottom: var(--size-4-2);
+}
+
+.schmoodle-rich {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.schmoodle-rich img {
+  max-width: 100%;
+}
+
+.is-mobile .schmoodle :is(button, input, select) {
+  min-height: var(--touch-size-m, 2.75rem);
+}
+
+.is-mobile .schmoodle .clickable-icon {
+  min-width: var(--touch-size-m, 2.75rem);
+  justify-content: center;
+}
+
+.schmoodle-segments {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: var(--size-2-1);
+  padding: var(--size-2-1);
+  border-radius: var(--radius-m);
+  background: var(--background-modifier-hover);
+}
+
+.schmoodle-segments label {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.schmoodle-segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.schmoodle-segments span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4-1);
+  min-height: var(--size-4-6);
+  padding: var(--size-4-1) var(--size-4-3);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.schmoodle-segments label:hover span {
+  color: var(--text-normal);
+}
+
+.schmoodle-segments input:checked + span {
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+}
+
+.schmoodle-segments input:focus-visible + span {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.is-mobile .schmoodle-segments span {
+  min-height: var(--touch-size-m, 2.75rem);
+}
+
+.schmoodle-labeled {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-1);
+}
+
+.schmoodle-labeled > span {
+  display: inline-flex;
+}

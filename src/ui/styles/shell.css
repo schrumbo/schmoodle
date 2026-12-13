@@ -1,0 +1,54 @@
+.workspace-leaf-content[data-type="schmoodle"] .view-content {
+  padding-top: 0;
+}
+
+.schmoodle-tabs {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-cover);
+  display: flex;
+  gap: var(--size-4-1);
+  padding-block: var(--size-4-3);
+  background: var(--background-primary);
+  overflow-x: auto;
+}
+
+.schmoodle .schmoodle-tabs button {
+  flex-shrink: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.schmoodle .schmoodle-tabs button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.schmoodle .schmoodle-tabs button[aria-current="page"] {
+  background: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.schmoodle .schmoodle-tabs button:focus-visible {
+  box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.mod-left-split .schmoodle-tabs,
+.mod-right-split .schmoodle-tabs {
+  background: var(--background-secondary);
+}
+
+.schmoodle-page {
+  width: min(100%, var(--file-line-width, 44rem));
+  margin: 0 auto;
+  padding-bottom: var(--size-4-12);
+}
+
+@container schmoodle (min-width: 60rem) {
+  .schmoodle-page.is-wide,
+  .schmoodle-page:has(.schmoodle-split) {
+    width: 100%;
+  }
+}
